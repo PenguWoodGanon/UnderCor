@@ -13,7 +13,7 @@ config_version=5
 config/name="UnderCor"
 run/main_scene="uid://5los0essno68"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://d1b00ngt7et0f"
 
 [audio]
 
