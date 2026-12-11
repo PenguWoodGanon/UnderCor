@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://3egpveu3vsck"]
+
+[ext_resource type="Script" uid="uid://bnmb8a2b31idr" path="res://Scripts/interview.gd" id="1_62nfg"]
+[ext_resource type="Texture2D" uid="uid://cr2d147lusqgr" path="res://Assets/Scenes/jobapplicationscene.png" id="1_sj7rs"]
+[ext_resource type="FontFile" uid="uid://cjv7vauy6kpsm" path="res://Assets/Fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="3_8r1i8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyn0u"]
+bg_color = Color(0.96229535, 0.78241545, 0.57041144, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9882353, 0.654902, 0.4509804, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3qqi"]
+bg_color = Color(0.9388734, 0.71810985, 0.45550245, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 12
+
+[node name="Interview" type="Control" unique_id=466296736]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_62nfg")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=364039543]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_sj7rs")
+
+[node name="Panel" type="Panel" parent="." unique_id=1850879954]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -563.0
+offset_top = -246.0
+offset_right = 563.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_fyn0u")
+
+[node name="StartTimer" type="Timer" parent="." unique_id=684262474]
+one_shot = true
+autostart = true
+
+[node name="Text" type="Label" parent="." unique_id=1535658554]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 420.0
+offset_right = 869.0
+offset_bottom = 462.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_8r1i8")
+theme_override_font_sizes/font_size = 31
+
+[node name="Continue" type="Button" parent="." unique_id=1343096066]
+visible = false
+layout_mode = 0
+offset_left = 860.0
+offset_top = 534.0
+offset_right = 1121.0
+offset_bottom = 618.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_8r1i8")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_a3qqi")
+text = "Continue"
+
+[node name="NoButton" type="Button" parent="." unique_id=780734481]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 534.0
+offset_right = 1121.0
+offset_bottom = 618.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_8r1i8")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_a3qqi")
+text = "No
+"
+
+[node name="YesButton" type="Button" parent="." unique_id=1307464184]
+layout_mode = 0
+offset_left = 773.0
+offset_top = 534.0
+offset_right = 937.0
+offset_bottom = 618.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_8r1i8")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_a3qqi")
+text = "Yes"
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="NoButton" to="." method="_on_no_button_pressed"]
+[connection signal="pressed" from="YesButton" to="." method="_on_yes_button_pressed"]

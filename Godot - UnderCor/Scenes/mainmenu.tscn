@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://5los0essno68"]
+
+[ext_resource type="Script" uid="uid://dfbd0hcnyhpr5" path="res://Scripts/mainmenu.gd" id="1_v4pkt"]
+[ext_resource type="AudioStream" uid="uid://b6r44tci75u3w" path="res://Assets/SFX/mixkit-office-ambience-447.wav" id="2_rtnl3"]
+[ext_resource type="Texture2D" uid="uid://cosoyak7h67w7" path="res://Assets/Scenes/mainmenu.png" id="2_web8u"]
+[ext_resource type="FontFile" uid="uid://cjv7vauy6kpsm" path="res://Assets/Fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="3_rtnl3"]
+[ext_resource type="Texture2D" uid="uid://dxo0mkh2iqbac" path="res://Assets/undercor-logo.png" id="5_lah54"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ygfv"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MainMenu" type="Control" unique_id=1186499509]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v4pkt")
+
+[node name="OfficeBackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1526011831]
+stream = ExtResource("2_rtnl3")
+autoplay = true
+bus = &"Background"
+
+[node name="Background" type="TextureRect" parent="." unique_id=1533561637]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_web8u")
+expand_mode = 1
+
+[node name="Buttons" type="Node" parent="." unique_id=499020660]
+
+[node name="Play" type="Button" parent="Buttons" unique_id=465392098]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.5
+offset_top = -104.0
+offset_right = -265.5
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_rtnl3")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_0ygfv")
+text = "Play"
+
+[node name="Terminal" type="Button" parent="Buttons" unique_id=870528908]
+offset_left = 277.0
+offset_top = 332.0
+offset_right = 448.0
+offset_bottom = 561.0
+flat = true
+
+[node name="Label" type="Label" parent="Buttons/Terminal" unique_id=2036395495]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 128.0
+offset_right = 138.0
+offset_bottom = 210.0
+theme_override_fonts/font = ExtResource("3_rtnl3")
+theme_override_font_sizes/font_size = 20
+text = "Terminal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UndercorLogo" type="Sprite2D" parent="." unique_id=763828398]
+position = Vector2(199.99998, 88.999985)
+scale = Vector2(0.3280235, 0.3280235)
+texture = ExtResource("5_lah54")
+
+[connection signal="pressed" from="Buttons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Buttons/Terminal" to="." method="_on_terminal_pressed"]
