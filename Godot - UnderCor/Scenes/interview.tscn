@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://bnmb8a2b31idr" path="res://Scripts/interview.gd" id="1_62nfg"]
 [ext_resource type="Texture2D" uid="uid://cr2d147lusqgr" path="res://Assets/Scenes/jobapplicationscene.png" id="1_sj7rs"]
 [ext_resource type="FontFile" uid="uid://cjv7vauy6kpsm" path="res://Assets/Fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="3_8r1i8"]
+[ext_resource type="Texture2D" uid="uid://qx6u8ry0hh80" path="res://Assets/HeadShots/MsEwellHeadShot.png" id="4_8r1i8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyn0u"]
-bg_color = Color(0.96229535, 0.78241545, 0.57041144, 1)
+bg_color = Color(0.86104417, 0.6226457, 0.30420104, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -112,6 +113,11 @@ theme_override_fonts/font = ExtResource("3_8r1i8")
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("StyleBoxFlat_a3qqi")
 text = "Yes"
+
+[node name="MsEwellHeadShot" type="Sprite2D" parent="." unique_id=256179749]
+position = Vector2(112.5, 560.5278)
+scale = Vector2(0.39814815, 0.39814815)
+texture = ExtResource("4_8r1i8")
 
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
 [connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
