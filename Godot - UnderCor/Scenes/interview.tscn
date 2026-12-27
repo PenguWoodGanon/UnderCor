@@ -119,7 +119,23 @@ position = Vector2(112.5, 560.5278)
 scale = Vector2(0.39814815, 0.39814815)
 texture = ExtResource("4_8r1i8")
 
+[node name="NameTag" type="Label" parent="MsEwellHeadShot" unique_id=212948239]
+offset_left = 209.72095
+offset_top = 71.5117
+offset_right = 657.72095
+offset_bottom = 202.5117
+theme_override_fonts/font = ExtResource("3_8r1i8")
+theme_override_font_sizes/font_size = 75
+text = "Ms. Ewell"
+
+[node name="NoTimer" type="Timer" parent="." unique_id=610154762]
+
+[node name="YesTimer" type="Timer" parent="." unique_id=876365648]
+one_shot = true
+
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
 [connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="NoButton" to="." method="_on_no_button_pressed"]
 [connection signal="pressed" from="YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="timeout" from="NoTimer" to="." method="_on_no_timer_timeout"]
+[connection signal="timeout" from="YesTimer" to="." method="_on_yes_timer_timeout"]

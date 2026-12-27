@@ -5,6 +5,9 @@ extends Control
 @onready var continue1 = $Continue
 @onready var no_button = $NoButton
 @onready var yes_button = $YesButton
+@onready var yes_timer = $YesTimer
+@onready var no_timer = $NoTimer
+@onready var ms_ewell_head_shot = $MsEwellHeadShot
 
 var clickcount = 0
 
@@ -16,6 +19,7 @@ func _ready():
 	continue1.visible = false
 	no_button.visible = false
 	yes_button.visible = false
+	ms_ewell_head_shot.visible = false
 	clickcount = 0
 
 # Makes text start 1 sec after init.
@@ -23,7 +27,8 @@ func _on_start_timer_timeout():
 	panel.visible = true
 	label.visible = true
 	continue1.visible = true
-	label.text = "Welcome Carl, I see you hear for the job interview..."
+	ms_ewell_head_shot.visible = true
+	label.text = "Welcome Carl, I see you are here for your job interview..."
 
 #Continue Code
 func _on_continue_pressed():
@@ -36,7 +41,7 @@ func _on_continue_pressed():
 		label.text = "The pay is very high, $10,000,000 a year."
 		clickcount += 1
 	elif clickcount == 2:
-		label.text = "There is ONE Catch tho..."
+		label.text = "There is ONE Catch though..."
 		#print("3")
 		clickcount += 1
 	elif clickcount == 3:
@@ -51,8 +56,20 @@ func _on_continue_pressed():
 		
 
 func _on_yes_button_pressed():
-	pass # Replace with function body.
+	label.text = "Amazing! We are looking forward to having you at SELF."
+	no_button.visible = false
+	yes_button.visible = false
+	yes_timer.start()
 
 
 func _on_no_button_pressed():
+	label.text = "Very well. We will see you out now."
+	no_button.visible = false
+	yes_button.visible = false
+	no_timer.start()
+
+func _on_yes_timer_timeout():
+	get_tree().change_scene_to_file("res://Scenes/jobstart.tscn")
+
+func _on_no_timer_timeout():
 	pass # Replace with function body.

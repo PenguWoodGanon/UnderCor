@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://c41q0gm0b3rd7"]
+
+[ext_resource type="Texture2D" uid="uid://brtm8lbk2lbxk" path="res://Assets/Scenes/terminal.png" id="1_g73wk"]
+[ext_resource type="Script" uid="uid://73yloyq2wq6x" path="res://Scripts/jobstart.gd" id="1_q1vil"]
+[ext_resource type="Texture2D" uid="uid://c33p2bgyfxend" path="res://Assets/Modules/modules1.png" id="3_yypkq"]
+[ext_resource type="FontFile" uid="uid://cjv7vauy6kpsm" path="res://Assets/Fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="4_sf2wl"]
+[ext_resource type="Texture2D" uid="uid://dt8yus27gahkc" path="res://Assets/Modules/modules2.png" id="5_yypkq"]
+[ext_resource type="Texture2D" uid="uid://b007eufgrrcck" path="res://Assets/Modules/modules3.png" id="6_sf2wl"]
+[ext_resource type="Texture2D" uid="uid://cao0ie74ac6" path="res://Assets/Modules/modules4.png" id="7_ccdxs"]
+[ext_resource type="Texture2D" uid="uid://cj3su848ionxb" path="res://Assets/Modules/modules5.png" id="8_ljngx"]
+[ext_resource type="Texture2D" uid="uid://qg3id5brrcqh" path="res://Assets/Modules/modules6.png" id="9_1cfa6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjl20"]
+bg_color = Color(0.2901961, 0.8627451, 0.22745098, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyn0u"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="Control" type="Control" unique_id=1451726178]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q1vil")
+
+[node name="ColorBG" type="ColorRect" parent="." unique_id=2123818322]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9411765, 0.9411765, 0.9411765, 1)
+
+[node name="MonitorBG" type="TextureRect" parent="." unique_id=417128494]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -607.23315
+offset_top = 41.999992
+offset_right = 943.23315
+offset_bottom = 817.23315
+grow_horizontal = 2
+scale = Vector2(0.78170025, 0.78170025)
+texture = ExtResource("1_g73wk")
+
+[node name="Modules" type="Node" parent="." unique_id=613477319]
+
+[node name="Modules1" type="Sprite2D" parent="Modules" unique_id=1593306494]
+position = Vector2(591, 344)
+scale = Vector2(4.4712105, 4.4712105)
+texture = ExtResource("3_yypkq")
+
+[node name="Continue" type="Button" parent="Modules/Modules1" unique_id=1316108837]
+offset_left = -23.707092
+offset_top = 33.99527
+offset_right = 124.29291
+offset_bottom = 73.99527
+scale = Vector2(0.30971372, 0.30971372)
+theme_override_fonts/font = ExtResource("4_sf2wl")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_kjl20")
+text = " Continue "
+
+[node name="Modules2" type="Sprite2D" parent="Modules" unique_id=517554838]
+position = Vector2(590.75, 344.00006)
+scale = Vector2(4.4600005, 4.4600005)
+texture = ExtResource("5_yypkq")
+
+[node name="num1" type="Button" parent="Modules/Modules2" unique_id=1732591025]
+offset_left = -31.109861
+offset_top = 27.578457
+offset_right = 34.890137
+offset_bottom = 82.57846
+scale = Vector2(0.26576728, 0.26576728)
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_fyn0u")
+text = "80"
+
+[node name="num2" type="Button" parent="Modules/Modules2" unique_id=690860561]
+offset_left = -7.7914734
+offset_top = 27.57846
+offset_right = 58.208527
+offset_bottom = 82.57846
+scale = Vector2(0.26576728, 0.26576728)
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_fyn0u")
+text = "75"
+
+[node name="num3" type="Button" parent="Modules/Modules2" unique_id=1337235276]
+offset_left = 15.526978
+offset_top = 27.57846
+offset_right = 81.52698
+offset_bottom = 82.57846
+scale = Vector2(0.26576728, 0.26576728)
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_fyn0u")
+text = "70"
+
+[node name="Modules3" type="Sprite2D" parent="Modules" unique_id=920002223]
+position = Vector2(591.00006, 343)
+scale = Vector2(4.4600005, 4.4600005)
+texture = ExtResource("6_sf2wl")
+
+[node name="Button" type="Button" parent="Modules/Modules3" unique_id=674339612]
+offset_left = -30.04485
+offset_top = -12.78027
+offset_right = 29.596401
+offset_bottom = 9.641247
+flat = true
+
+[node name="Modules4" type="Sprite2D" parent="Modules" unique_id=1653110479]
+position = Vector2(591, 343)
+scale = Vector2(4.4600005, 4.4600005)
+texture = ExtResource("7_ccdxs")
+
+[node name="Button" type="Button" parent="Modules/Modules4" unique_id=1806654411]
+offset_left = -38.340805
+offset_top = -51.12107
+offset_right = 38.78923
+offset_bottom = 51.569504
+flat = true
+
+[node name="Modules5" type="Sprite2D" parent="Modules" unique_id=193539813]
+position = Vector2(591, 342.99997)
+scale = Vector2(4.4600005, 4.4600005)
+texture = ExtResource("8_ljngx")
+
+[node name="Button" type="Button" parent="Modules/Modules5" unique_id=310027563]
+offset_left = -39.46188
+offset_top = -52.466354
+offset_right = 39.013447
+offset_bottom = 51.793724
+flat = true
+
+[node name="Modules6" type="Sprite2D" parent="Modules" unique_id=190663525]
+position = Vector2(591, 344.00006)
+scale = Vector2(4.4600005, 4.4600005)
+texture = ExtResource("9_1cfa6")
+
+[node name="Button" type="Button" parent="Modules/Modules6" unique_id=589695896]
+offset_left = -99.999985
+offset_top = -55.605385
+offset_right = -89.46187
+offset_bottom = -44.39462
+flat = true
+
+[node name="Label" type="Label" parent="." unique_id=523200037]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 106.0
+offset_right = 393.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 21
+text = "<-- Close Computer"
+
+[connection signal="pressed" from="Modules/Modules1/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Modules/Modules2/num1" to="." method="_on_num_pressed"]
+[connection signal="pressed" from="Modules/Modules2/num2" to="." method="_on_num_pressed"]
+[connection signal="pressed" from="Modules/Modules2/num3" to="." method="_on_num_pressed"]
+[connection signal="pressed" from="Modules/Modules3/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Modules/Modules4/Button" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Modules/Modules5/Button" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Modules/Modules6/Button" to="." method="_on_close_pressed"]
